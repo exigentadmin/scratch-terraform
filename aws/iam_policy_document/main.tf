@@ -1,21 +1,11 @@
 data "aws_caller_identity" "current" {}
 
-data "aws_connect_instance" "this" {
-  instance_id = var.instance_id
-}
-
-# resource "aws_kms_alias" "this" {
-#   name          = "alias/${data.aws_connect_instance.this.instance_alias}-key"
-#   target_key_id = aws_kms_key.this.key_id
-# }
-
 # resource "aws_kms_key" "this" {
-#   description             = var.description
-#   enable_key_rotation     = var.enable_key_rotation
-#   deletion_window_in_days = var.deletion_window_in_days
-#   rotation_period_in_days = var.rotation_period_in_days
-#   multi_region            = var.multi_region
-#   tags                    = var.tags
+#   description             = "test-key"
+#   enable_key_rotation     = true
+#   deletion_window_in_days = 30
+#   rotation_period_in_days = 365
+#   multi_region            = false
 
 #   policy = aws_iam_policy.this["tf-policy_document"]
 # }
